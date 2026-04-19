@@ -1,7 +1,7 @@
 from pygame import *
 from random import randint
 
-HEIGHT, WEIGHT = 500, 700
+HEIGHT, WEIGHT = 700, 1400
 RED = (255, 0, 0)
 window = display.set_mode((WEIGHT, HEIGHT))
 
@@ -25,7 +25,7 @@ class Player(GameSprite):
         keys = key.get_pressed()
         if keys[K_UP] and self.rect.y > 0:
             self.rect.y -= self.speed
-        if keys[K_DOWN] and self.rect.y < 500-150:
+        if keys[K_DOWN] and self.rect.y < 700-150:
             self.rect.y += self.speed
 
     def update_left(self):
@@ -33,7 +33,7 @@ class Player(GameSprite):
         keys = key.get_pressed()
         if keys[K_w] and self.rect.y > 0:
             self.rect.y -= self.speed
-        if keys[K_s] and self.rect.y < 500-150:
+        if keys[K_s] and self.rect.y < 700-150:
             self.rect.y += self.speed
 
 class Ball(GameSprite):
@@ -46,11 +46,11 @@ class Ball(GameSprite):
         global game
         self.rect.y += self.speed_y
         self.rect.x += self.speed_x
-        if self.rect.y > 500-100 or self.rect.y < 0:
+        if self.rect.y > 700-100 or self.rect.y < 0:
             self.speed_y *= -1
         if self.rect.colliderect(rect1) or self.rect.colliderect(rect2):
             self.speed_x *= -1
-        if self.rect.x < 0 or self.rect.x > 700-100:
+        if self.rect.x < 0 or self.rect.x > 1400-100:
             game = False
 
 
@@ -60,8 +60,8 @@ FPS = 60
 img_ball = 'ball.png'
 img_roket = 'roket.png'
 
-roket_right = Player(img_roket, 650, 200, 70, 150, 5)
-roket_left = Player(img_roket, 5, 200, 50, 150, 5)
+roket_right = Player(img_roket, 1350, 300, 70, 150, 5)
+roket_left = Player(img_roket, 5, 300, 50, 150, 5)
 
 voleyball = Ball(img_ball, 350, 200, 100, 100)
 
